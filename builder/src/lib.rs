@@ -50,7 +50,8 @@ pub fn target_dir() -> PathBuf {
 
 pub(crate) static SYSROOT: LazyLock<String> = LazyLock::new(|| {
     // cache this in the target directory as it seems to be very slow to call rustc
-    let sysroot_file = PROJECT_ROOT.join("target").join("sysroot.txt");
+    let sysroot_file = target_dir().join("sysroot.txt");
+
     if sysroot_file.exists() {
         let root = std::fs::read_to_string(&sysroot_file).unwrap();
         if PathBuf::from(&root).exists() {
@@ -109,9 +110,5 @@ pub fn objcopy() -> Result<String> {
 }
 
 pub(crate) fn target_binary(name: &str) -> PathBuf {
-    PROJECT_ROOT
-        .join("target")
-        .join(TARGET)
-        .join("release")
-        .join(name)
+    target_dir().join(TARGET).join("release").join(name)
 }
